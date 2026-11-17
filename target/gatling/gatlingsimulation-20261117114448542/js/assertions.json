@@ -1,0 +1,10 @@
+{
+  "simulation": "performance.GatlingSimulation",
+  "simulationId": "gatlingsimulation-20261117114448542",
+  "start": 1794915889997,
+  "description": "",
+  "scenarios": ["Prueba de carga con Karate GET"],
+  "assertions": [
+
+  ]
+}

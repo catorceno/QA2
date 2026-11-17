@@ -1,0 +1,10 @@
+RUN	performance.GatlingSimulation	gatlingsimulation	1794915888542	 	3.9.5
+USER	Prueba de carga con Karate GET	START	1794915889997
+USER	Prueba de carga con Karate GET	START	1794915889997
+USER	Prueba de carga con Karate GET	START	1794915890696
+REQUEST		GET /public/v2/users	1794915893603	1794915894980	OK	 
+REQUEST		GET /public/v2/users	1794915893603	1794915894980	OK	 
+REQUEST		GET /public/v2/users	1794915893603	1794915894980	OK	 
+USER	Prueba de carga con Karate GET	END	1794915895007
+USER	Prueba de carga con Karate GET	END	1794915895007
+USER	Prueba de carga con Karate GET	END	1794915895008
