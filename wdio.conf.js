@@ -55,13 +55,25 @@ exports.config = {
     capabilities: [{
         // capabilities for local Appium web tests on an Android Emulator
         platformName: 'Android',
-        'appium:deviceName': 'emulator',
-        // 'appium:platformVersion': '17.0',
+        'appium:deviceName': 'Medium Phone API 37.1',
+        'appium:udid': 'emulator-5554',
         'appium:automationName': 'UiAutomator2',
-        'appium:appPackage': 'PENDIENTE',      // según la aplicación
-        'appium:appActivity': 'PENDIENTE',
+        'appium:appPackage': 'test.tiendaqa.mobile',
+        'appium:appActivity': 'test.tiendaqa.mobile.MainActivity',
+        'appium:appWaitActivity': '*',
+        'appium:appWaitDuration': 60000,
+        'appium:adbExecTimeout': 120000,
+        'appium:uiautomator2ServerLaunchTimeout': 120000,
+        'appium:uiautomator2ServerInstallTimeout': 120000,
         'appium:newCommandTimeout': 300,
         'appium:autoGrantPermissions': true,
+        'appium:noReset': true,
+        'appium:disableWindowAnimation': true,
+        // Evita el error "Timed out waiting for the root AccessibilityNodeInfo":
+        // UiAutomator2 deja de esperar a que la app React Native quede inactiva.
+        'appium:settings[waitForIdleTimeout]': 100,
+        'appium:settings[actionAcknowledgmentTimeout]': 100,
+        'appium:settings[waitForSelectorTimeout]': 0,
     }],
 
     //
@@ -98,7 +110,7 @@ exports.config = {
     // baseUrl: 'http://localhost:8080',
     //
     // Default timeout for all waitFor* commands.
-    waitforTimeout: 10000,
+    waitforTimeout: 30000,
     //
     // Default timeout in milliseconds for request
     // if browser driver or grid doesn't send response
@@ -165,9 +177,9 @@ exports.config = {
         // <boolean> fail if there are any undefined or pending steps
         strict: false,
         // <string> (expression) only execute the features or scenarios with tags matching the expression
-        tagExpression: '',
+        tags: '',
         // <number> timeout for step definitions
-        timeout: 60000,
+        timeout: 300000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
@@ -277,8 +289,10 @@ exports.config = {
      * @param {number}             result.duration  duration of scenario in milliseconds
      * @param {object}             context          Cucumber World object
      */
-    // afterStep: function (step, scenario, result, context) {
-    // },
+    afterStep: async function (step, scenario, result, context) {
+        // Adjunta una captura de pantalla a cada paso del reporte de Allure.
+        await browser.takeScreenshot();
+    },
     /**
      *
      * Runs after a Cucumber Scenario.
