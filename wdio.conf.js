@@ -57,8 +57,8 @@ exports.config = {
         "appium:deviceName": "emulator-5554",          // nombre de tu emulador (adb devices)
         "appium:platformVersion": "17.0",              // versión Android
         "appium:automationName": "UiAutomator2",
-        "appium:appPackage": "test.tiendaqa.mobile",  // paquete de la app
-        "appium:appActivity": "test.tiendaqa.mobile.MainActivity", // actividad principal
+        "appium:appPackage": "test.hotelqa.mobile",  // paquete de la app
+        "appium:appActivity": "test.hotelqa.mobile.MainActivity", // actividad principal
         "appium:newCommandTimeout": 300,
         "appium:uiautomator2ServerLaunchTimeout": 120000,
         "appium:uiautomator2ServerInstallTimeout": 120000,
