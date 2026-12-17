@@ -60,6 +60,9 @@ exports.config = {
         "appium:appPackage": "test.tiendaqa.mobile",  // paquete de la app
         "appium:appActivity": "test.tiendaqa.mobile.MainActivity", // actividad principal
         "appium:newCommandTimeout": 300,
+        "appium:uiautomator2ServerLaunchTimeout": 120000,
+        "appium:uiautomator2ServerInstallTimeout": 120000,
+        "appium:adbExecTimeout": 120000,
         "appium:autoGrantPermissions": true
     }],
 
