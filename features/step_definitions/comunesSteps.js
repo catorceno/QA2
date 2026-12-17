@@ -57,17 +57,25 @@ Then('Debería ver los datos de la habitación en su detalle', async () => {
 Then('La reserva debería confirmarse por {int} noches', async (noches) => {
     assert.ok(contexto.rango, 'No se registró el rango de fechas de la reserva');
 
+    // El panel muestra el texto completo, por ejemplo "6 noches"
     const nochesEnPanel = await BookingPage.cantidadDeNoches();
-    assert.strictEqual(nochesEnPanel, String(noches),
-        `El panel indica ${nochesEnPanel} noches y se esperaban ${noches}`);
+    const nochesLeidas = (nochesEnPanel.match(/\d+/) || [])[0];
+    assert.strictEqual(nochesLeidas, String(noches),
+        `El panel indica "${nochesEnPanel}" y se esperaban ${noches} noches`);
 
     contexto.reserva = { total: await BookingPage.totalDeLaReserva() };
     assert.ok(/Bs/.test(contexto.reserva.total),
         `El total de la reserva no tiene el formato esperado: "${contexto.reserva.total}"`);
 
     await BookingPage.confirmarReserva();
-    assert.strictEqual(await BookingPage.existe(BookingPage.panel, 5000), false,
-        'El panel de reserva sigue abierto: la solicitud no se confirmó');
+
+    if (await BookingPage.existe(BookingPage.panel, 6000)) {
+        const aviso = await BookingPage.existe(BookingPage.avisoPanel, 2000)
+            ? await BookingPage.texto(BookingPage.avisoPanel)
+            : '';
+        assert.fail('El panel de reserva sigue abierto: la solicitud no se confirmó'
+            + (aviso ? ` (${aviso})` : ''));
+    }
 });
 
 // ---------- Verificación en Mis reservas ----------
