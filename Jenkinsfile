@@ -44,7 +44,7 @@ pipeline {
             steps {
                 // El wrapper inyecta BROWSERSTACK_USERNAME y BROWSERSTACK_ACCESS_KEY
                 // desde la credencial guardada en Jenkins.
-                browserstack(credentialsId: 'browserstack-creds') {
+                browserstack(credentialsId: '197dbe0a-b305-4746-94b5-4c5817febc80') {
                     bat 'npx rimraf allure-results'
                     bat 'npx wdio run wdio.bstack.conf.js'
                 }
