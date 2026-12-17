@@ -5,7 +5,7 @@ import CatalogoPage from '../../pageObjects/catalogoPage.js';
 
 const APP_ID = 'test.tiendaqa.mobile';
 
-Before({ tags: '@inciso1 or @humo' }, async () => {
+Before({ tags: '@inciso1 or @inciso2 or @humo' }, async () => {
     // Reinicia la aplicación para que cada escenario parta desde la
     // pantalla de ingreso. Primero se intenta un reinicio simple, que es
     // rápido porque conserva el bundle de React Native en caché.

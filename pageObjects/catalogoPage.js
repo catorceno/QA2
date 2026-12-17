@@ -33,8 +33,21 @@ class CatalogoPage extends Page {
         return $('~Cuenta');
     }
 
+    /**
+     * Tarjeta de un producto del listado, identificada por su código.
+     * La descripción accesible incluye precio y stock, que cambian, por eso
+     * se busca solo por el prefijo del código.
+     */
+    tarjetaProducto(codigo) {
+        return $(`android=new UiSelector().descriptionStartsWith("${codigo}")`);
+    }
+
     async obtenerTituloSeccion() {
         return this.obtenerTexto(this.encabezado);
+    }
+
+    async abrirFichaProducto(codigo) {
+        await this.tocar(this.tarjetaProducto(codigo));
     }
 }
 
