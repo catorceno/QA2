@@ -23,6 +23,7 @@ exports.config = {
     //
     specs: [
         // ToDo: define location for spec files here
+        './features/**/*.feature'
     ],
     // Patterns to exclude.
     exclude: [
@@ -53,10 +54,13 @@ exports.config = {
     capabilities: [{
         // capabilities for local Appium web tests on an Android Emulator
         platformName: 'Android',
-        browserName: 'Chrome',
-        'appium:deviceName': 'Android GoogleAPI Emulator',
-        'appium:platformVersion': '12.0',
-        'appium:automationName': 'UiAutomator2'
+        "appium:deviceName": "emulator-5554",          // nombre de tu emulador (adb devices)
+        "appium:platformVersion": "17.0",              // versión Android
+        "appium:automationName": "UiAutomator2",
+        "appium:appPackage": "",  // paquete de la app
+        "appium:appActivity": "", // actividad principal
+        "appium:newCommandTimeout": 300,
+        "appium:autoGrantPermissions": true
     }],
 
     //
@@ -134,12 +138,20 @@ exports.config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['spec',['allure', {outputDir: 'allure-results'}]],
+    reporters: [
+        'spec',
+        ['allure', {
+            outputDir: 'allure-results',
+            disableWebdriverStepsReporting: true,
+			disableWebdriverScreenshotsReporting: false,
+			useCucumberStepReporter: true
+        }]
+    ],
 
     // If you are using Cucumber you need to specify the location of your step definitions.
     cucumberOpts: {
         // <string[]> (file/dir) require files before executing features
-        require: [''],
+        require: ['./features/step_definitions/**/*.js'],
         // <boolean> show full backtrace for errors
         backtrace: false,
         // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)
@@ -161,7 +173,7 @@ exports.config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tags: '',
         // <number> timeout for step definitions
-        timeout: 60000,
+        timeout: 120000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
@@ -266,6 +278,11 @@ exports.config = {
      * @param {object}             context          Cucumber World object
      */
     // afterStep: function (step, scenario, result, context) {
+    afterStep: async function (step, scenario, result) {
+        if (result.passed === false) {
+            await browser.takeScreenshot();
+        }
+    },
     // },
     /**
      *

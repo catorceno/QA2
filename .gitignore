@@ -1,5 +1,6 @@
 .idea
-allure_results/
+allure-results/
+allure-report/
 
 # Logs
 logs
