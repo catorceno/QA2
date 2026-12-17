@@ -56,7 +56,33 @@ class RoomsPage extends BasePage {
         await driver.pause(800);
     }
 
+    /**
+     * Abre la pestaña "Mis reservas".
+     *
+     * Al confirmar una reserva la app queda en el detalle de la habitación,
+     * que es una pantalla apilada y NO muestra la barra de pestañas, y encima
+     * puede haber quedado abierto el aviso de "Reserva confirmada". Por eso
+     * primero se cierra el aviso y se vuelve al listado.
+     */
     async irAMisReservas() {
+        const aceptarAviso = $('android=new UiSelector().resourceId("ventana-aviso-aceptar")');
+        if (await this.existe(aceptarAviso, 4000)) {
+            await this.captura('Aviso de reserva confirmada');
+            await aceptarAviso.click();
+            await driver.pause(800);
+        }
+
+        const botonVolver = $('android=new UiSelector().resourceId("boton-retroceso-barra")');
+        for (let intento = 0; intento < 3; intento++) {
+            if (await this.existe(this.tabReservas, 3000)) break;
+            if (await this.existe(botonVolver, 2000)) {
+                await botonVolver.click();
+            } else {
+                await driver.back();
+            }
+            await driver.pause(1000);
+        }
+
         await this.click(this.tabReservas);
     }
 }
