@@ -45,7 +45,7 @@ exports.config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 10,
+    maxInstances: 1,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
@@ -57,8 +57,8 @@ exports.config = {
         "appium:deviceName": "emulator-5554",          // nombre de tu emulador (adb devices)
         "appium:platformVersion": "17.0",              // versión Android
         "appium:automationName": "UiAutomator2",
-        "appium:appPackage": "",  // paquete de la app
-        "appium:appActivity": "", // actividad principal
+        "appium:appPackage": "test.tiendaqa.mobile",  // paquete de la app
+        "appium:appActivity": "test.tiendaqa.mobile.MainActivity", // actividad principal
         "appium:newCommandTimeout": 300,
         "appium:autoGrantPermissions": true
     }],
@@ -278,10 +278,10 @@ exports.config = {
      * @param {object}             context          Cucumber World object
      */
     // afterStep: function (step, scenario, result, context) {
+    // Captura de pantalla en cada paso, para que el reporte de Allure
+    // muestre la evidencia de todas las pruebas realizadas.
     afterStep: async function (step, scenario, result) {
-        if (result.passed === false) {
-            await browser.takeScreenshot();
-        }
+        await browser.takeScreenshot();
     },
     // },
     /**
