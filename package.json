@@ -1,0 +1,31 @@
+{
+  "name": "qa2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "wdio": "wdio run ./wdio.conf.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/catorceno/QA2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/catorceno/QA2/issues"
+  },
+  "homepage": "https://github.com/catorceno/QA2#readme",
+  "devDependencies": {
+    "@wdio/allure-reporter": "^10.2.0",
+    "@wdio/appium-service": "^10.2.0",
+    "@wdio/cli": "^10.2.0",
+    "@wdio/cucumber-framework": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
+    "appium-uiautomator2-driver": "^10.8.6"
+  }
+}
