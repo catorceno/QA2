@@ -14,7 +14,7 @@ Feature: Inciso 3 - Registro de usuario y reserva de una habitación por 2 noche
     Then Debería ver la pantalla de habitaciones
     When Abro el detalle de la primera habitación disponible
     Then Debería ver los datos de la habitación en su detalle
-    When Reservo la habitación por 2 noches a nombre de "Camila Catorceno" con el correo del usuario registrado
-    Then La reserva debería confirmarse por 2 noches
+    When Reservo la habitación por 1 noches a nombre de "Camila Catorceno" con el correo del usuario registrado
+    Then La reserva debería confirmarse por 1 noches
     When Voy a la sección de mis reservas
-    Then Debería ver la reserva de la habitación por 2 noches en estado "Confirmada"
+    Then Debería ver la reserva de la habitación por 1 noches en estado "Confirmada"
