@@ -40,7 +40,7 @@ exports.config = {
     capabilities: [{
         'bstack:options': {
             deviceName:   'Google Pixel 8',
-            osVersion:    '15.0',
+            osVersion:    '14.0',   // Pixel 8 en esta cuenta solo soporta 14.0
             platformName: 'android',
             projectName:  'QA2 - Examen Final',
             buildName:    'EF2-automatizacion-mobile',
