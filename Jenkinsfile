@@ -2,7 +2,8 @@
 // Pipeline script from SCM → https://github.com/catorceno/QA2.git
 // Branch: */EF2-automatizacion-mobile    Script Path: Jenkinsfile
 //
-// Ejecuta la suite de Appium en BrowserStack App Automate y publica el reporte Allure.
+// Ejecuta la suite de Appium en BrowserStack App Automate, un inciso por
+// etapa para que la revisión se vea separada, y publica el reporte Allure.
 // Jenkins corre sobre Windows: los comandos van con `bat`, no con `sh`.
 
 pipeline {
@@ -15,7 +16,7 @@ pipeline {
 
     options {
         timestamps()
-        timeout(time: 30, unit: 'MINUTES')
+        timeout(time: 60, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '10'))
     }
 
@@ -37,16 +38,32 @@ pipeline {
                 bat 'node -v'
                 bat 'npm -v'
                 bat 'npm install'
+                bat 'npx rimraf allure-results'
             }
         }
 
-        stage('Pruebas en BrowserStack') {
+        // El wrapper browserstack() inyecta BROWSERSTACK_USERNAME y
+        // BROWSERSTACK_ACCESS_KEY desde la credencial guardada en Jenkins.
+        stage('Inciso 1 - Login') {
             steps {
-                // El wrapper inyecta BROWSERSTACK_USERNAME y BROWSERSTACK_ACCESS_KEY
-                // desde la credencial guardada en Jenkins.
                 browserstack(credentialsId: '197dbe0a-b305-4746-94b5-4c5817febc80') {
-                    bat 'npx rimraf allure-results'
-                    bat 'npx wdio run wdio.bstack.conf.js'
+                    bat 'npx wdio run wdio.bstack.conf.js --cucumberOpts.tags="@inciso1"'
+                }
+            }
+        }
+
+        stage('Inciso 2 - Reserva de 6 noches') {
+            steps {
+                browserstack(credentialsId: '197dbe0a-b305-4746-94b5-4c5817febc80') {
+                    bat 'npx wdio run wdio.bstack.conf.js --cucumberOpts.tags="@inciso2"'
+                }
+            }
+        }
+
+        stage('Inciso 3 - Registro y reserva de 2 noches') {
+            steps {
+                browserstack(credentialsId: '197dbe0a-b305-4746-94b5-4c5817febc80') {
+                    bat 'npx wdio run wdio.bstack.conf.js --cucumberOpts.tags="@inciso3"'
                 }
             }
         }

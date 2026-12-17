@@ -2,6 +2,7 @@
 .env
 
 *.apk
+*.xml
 
 allure-results/
 allure-report/
